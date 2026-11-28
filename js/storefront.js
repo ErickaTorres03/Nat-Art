@@ -138,7 +138,6 @@
         }).join('');
 
         const featuredCategoryOrder = [
-            'navidad',
             'graduacion',
             'mujer',
             'spiderman',
@@ -146,7 +145,6 @@
             'snoppy',
             'personalizado',
             'amigos',
-            'hombre',
             'pareja',
         ];
         const availableCategories = new Set(products.map((item) => item.category));
