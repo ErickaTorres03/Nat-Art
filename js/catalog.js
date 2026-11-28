@@ -46,9 +46,12 @@ window.productCatalog = [
     { type: 'polos', category: 'amigos', files: [
         'WhatsApp Image 2026-11-06 at 10.01.40 PM (1).jpeg',
         'WhatsApp Image 2026-11-06 at 10.01.43 PM (1).jpeg',
+        'WhatsApp Image 2026-11-24 at 10.33.33 AM (1).jpeg',
+        'WhatsApp Image 2026-11-24 at 10.33.34 AM.jpeg',
     ] },
     { type: 'polos', category: 'familiar', files: [
         'WhatsApp Image 2026-11-02 at 8.55.48 PM (1).jpeg',
+        'WhatsApp Image 2026-11-24 at 10.33.34 AM (1).jpeg',
     ] },
     { type: 'polos', category: 'hombre', files: [
         'WhatsApp Image 2026-11-02 at 8.55.48 PM.jpeg',
@@ -97,6 +100,8 @@ window.productCatalog = [
         'WhatsApp Image 2026-11-06 at 10.01.44 PM (2).jpeg',
         'WhatsApp Image 2026-11-06 at 10.01.44 PM (3).jpeg',
         'WhatsApp Image 2026-11-06 at 10.01.44 PM.jpeg',
+        'WhatsApp Image 2026-11-24 at 10.33.32 AM.jpeg',
+        'WhatsApp Image 2026-11-24 at 10.33.33 AM.jpeg',
     ] },
     { type: 'polos', category: 'navidad', files: [
         'WhatsApp Image 2026-11-02 at 8.34.15 PM (5).jpeg',
@@ -108,6 +113,7 @@ window.productCatalog = [
         'WhatsApp Image 2026-11-02 at 8.34.14 PM (4).jpeg',
         'WhatsApp Image 2026-11-02 at 8.34.14 PM (5).jpeg',
         'WhatsApp Image 2026-11-06 at 10.01.37 PM.jpeg',
+        'WhatsApp Image 2026-11-24 at 10.33.32 AM (1).jpeg',
     ] },
     { type: 'polos', category: 'snoppy', files: [
         'WhatsApp Image 2026-11-02 at 9.24.18 PM.jpeg',
@@ -117,6 +123,7 @@ window.productCatalog = [
         'WhatsApp Image 2026-11-06 at 10.01.41 PM (1).jpeg',
         'WhatsApp Image 2026-11-06 at 10.01.41 PM (2).jpeg',
         'WhatsApp Image 2026-11-06 at 10.01.41 PM (3).jpeg',
+        'WhatsApp Image 2026-11-24 at 10.33.35 AM.jpeg',
     ] },
     { type: 'polos', category: 'Stitch', files: [
         'WhatsApp Image 2026-11-02 at 9.17.37 PM (1).jpeg',

@@ -137,15 +137,40 @@
                 </a>`;
         }).join('');
 
-        const featuredCategories = [ 'navidad','graduacion', 'mujer', 'spiderman', 'cumpleaños', 'snoppy', 'personalizado', 'amigos', 'hombre'];
+        const featuredCategoryOrder = [
+            'navidad',
+            'graduacion',
+            'mujer',
+            'spiderman',
+            'cumpleaños',
+            'snoppy',
+            'personalizado',
+            'amigos',
+            'hombre',
+            'pareja',
+        ];
+        const availableCategories = new Set(products.map((item) => item.category));
+        const featuredCategories = featuredCategoryOrder.filter((category) => availableCategories.has(category));
+        const initialGalleryIndex = 0;
+        const galleryStripWidth = featuredCategories.length > 1
+            ? (45 / (featuredCategories.length - 1)).toFixed(3)
+            : '100';
+        const mobileGalleryStripWidth = featuredCategories.length > 1
+            ? (60 / (featuredCategories.length - 1)).toFixed(3)
+            : '100';
         const featured = featuredCategories.map((category, index) => {
             const item = products.find((product) => product.category === category);
-            if (!item) return '';
             return `
-                <a class="featured-collection" href="index.html?vista=catalogo&categoria=${encodeURIComponent(category)}">
-                    <span class="featured-image"><img src="${item.image}" alt="Diseño de ${item.categoryLabel}" loading="lazy"><span>${String(index + 1).padStart(2, '0')}</span></span>
-                    <span class="featured-caption"><strong>${item.categoryLabel}</strong><span>Ver colección <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-arrow-up-right"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M17 7l-10 10" /><path d="M8 7l9 0l0 9" /></svg></span></span>
-                </a>`;
+                <article class="featured-panel ${index === initialGalleryIndex ? 'is-active' : ''}" data-gallery-panel style="--gallery-strip-width:${galleryStripWidth}%;--mobile-gallery-strip-width:${mobileGalleryStripWidth}%;--gallery-order:${index}">
+                    <button class="featured-panel-trigger" type="button" data-gallery-index="${index}" aria-expanded="${index === initialGalleryIndex}" aria-label="Mostrar colección ${item.categoryLabel}">
+                        <img src="${item.image}" alt="Diseño de ${item.categoryLabel}" loading="lazy">
+                        <span class="featured-panel-shade"></span>
+                        <span class="featured-panel-copy"><small>Colección</small><strong>${item.categoryLabel}</strong></span>
+                    </button>
+                    <a class="featured-panel-link" href="index.html?vista=catalogo&categoria=${encodeURIComponent(category)}" tabindex="${index === initialGalleryIndex ? '0' : '-1'}">
+                        Ver colección <span aria-hidden="true">↗</span>
+                    </a>
+                </article>`;
         }).join('');
 
         return `
@@ -155,12 +180,23 @@
             </section>
             <section class="featured-section" aria-labelledby="featured-heading">
                 <div class="editorial-heading"><div><p class="eyebrow"><span></span> Encuentra inspiración</p><h2 id="featured-heading">Una idea para <em>cada momento.</em></h2></div><a class="section-text-link" href="index.html?vista=catalogo">Ver todo el catálogo <span>↘</span></a></div>
-                <div class="featured-carousel">
-                    <button class="featured-arrow featured-arrow-prev" type="button" aria-label="Ver ideas anteriores">←</button>
-                    <div class="featured-viewport">
-                        <div class="featured-grid">${featured}</div>
+                <div class="featured-gallery-shell">
+                    <div class="featured-gallery-toolbar">
+                        <p><span class="featured-gallery-current" aria-live="polite">${String(initialGalleryIndex + 1).padStart(2, '0')}</span> / ${String(featuredCategories.length).padStart(2, '0')} <span>· Selecciona una imagen para explorar</span></p>
+                        <div class="featured-gallery-controls">
+                            <button class="featured-gallery-arrow" type="button" data-gallery-direction="-1" aria-label="Ver categoría anterior">←</button>
+                            <button class="featured-gallery-arrow" type="button" data-gallery-direction="1" aria-label="Ver categoría siguiente">→</button>
+                        </div>
                     </div>
-                    <button class="featured-arrow featured-arrow-next" type="button" aria-label="Ver más ideas">→</button>
+                    <div class="featured-gallery" data-gallery-initial="${initialGalleryIndex}" role="group" aria-label="Galería de todas las categorías">${featured}</div>
+                </div>
+            </section>
+            <section class="steps-section" aria-labelledby="steps-heading">
+                <div class="steps-intro"><p class="eyebrow"><span></span> Compra por WhatsApp</p><h2 id="steps-heading">De la idea al <em>detalle.</em></h2><p>Elige tu diseño y escríbenos para coordinar los cambios, el adelanto y el envío.</p></div>
+                <div class="steps-list">
+                    <article class="step-item"><span>01</span><div><h3>Envía tu diseño</h3><p>Escríbenos por WhatsApp con la captura del producto y cuéntanos qué detalles quieres modificar.</p></div></article>
+                    <article class="step-item"><span>02</span><div><h3>Confirma el adelanto</h3><p>Para iniciar el pedido, abona por Yape el 50% del precio del producto.</p></div></article>
+                    <article class="step-item"><span>03</span><div><h3>Coordina la entrega</h3><p>Cuando esté listo, coordinamos la entrega o el envío a cualquier parte del Perú.</p></div></article>
                 </div>
             </section>
             <section class="promo-video-section" aria-labelledby="promo-video-heading">
@@ -174,14 +210,6 @@
                     <a class="promo-video-link" href="https://wa.me/51985925137" target="_blank" rel="noopener noreferrer">
                         Cuéntanos tu idea <span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-arrow-up-right"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M17 7l-10 10" /><path d="M8 7l9 0l0 9" /></svg></span>
                     </a>
-                </div>
-            </section>
-            <section class="steps-section" aria-labelledby="steps-heading">
-                <div class="steps-intro"><p class="eyebrow"><span></span> Compra por WhatsApp</p><h2 id="steps-heading">De la idea al <em>detalle.</em></h2><p>Elige tu diseño y escríbenos para coordinar los cambios, el adelanto y el envío.</p></div>
-                <div class="steps-list">
-                    <article class="step-item"><span>01</span><div><h3>Envía tu diseño</h3><p>Escríbenos por WhatsApp con la captura del producto y cuéntanos qué detalles quieres modificar.</p></div></article>
-                    <article class="step-item"><span>02</span><div><h3>Confirma el adelanto</h3><p>Para iniciar el pedido, abona por Yape el 50% del precio del producto.</p></div></article>
-                    <article class="step-item"><span>03</span><div><h3>Coordina la entrega</h3><p>Cuando esté listo, coordinamos la entrega o el envío a cualquier parte del Perú.</p></div></article>
                 </div>
             </section>`;
     }
@@ -255,7 +283,7 @@
                 ${activeView === 'catalogo' ? `
                 <section class="catalog-section mx-auto w-full max-w-[1440px] px-[6vw] py-[45px]" id="colecciones">
                     <div class="section-heading">
-                        <div><p class="eyebrow"><span></span> Explora por carpeta</p><h2>${initialCategory ? labels[initialCategory] || initialCategory : initialType ? `Colecciones de ${initialType === 'tazas' ? 'tazas' : 'polos'}` : 'Toda nuestra colección'}</h2></div>
+                        <div><p class="eyebrow"><span></span> Explora por categoría</p><h2>${initialCategory ? labels[initialCategory] || initialCategory : initialType ? `Colecciones de ${initialType === 'tazas' ? 'tazas' : 'polos'}` : 'Toda nuestra colección'}</h2></div>
                         <p class="collection-count">${products.length} diseños disponibles</p>
                     </div>
                     <div class="collection-rail" aria-label="Filtrar colecciones">${categoryLinks()}</div>
@@ -276,13 +304,40 @@
                         <div class="ct-intro">
                             <p class="eyebrow"><span></span> Estamos para ayudarte</p>
                             <h2 id="contact-heading">Hablemos de tu <em>idea.</em></h2>
-                            <p>Elige tu canal favorito y cuéntanos qué detalle tienes en mente.</p>
-                            <a class="ct-cta" href="https://wa.me/51985925137" target="_blank" rel="noopener noreferrer">
-                                Escribir ahora <span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-arrow-up-right"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M17 7l-10 10" /><path d="M8 7l9 0l0 9" /></svg></span>
-                            </a>
+                            <p>Cuéntanos qué necesitas. Prepararemos tu mensaje para enviarlo directamente por WhatsApp.</p>
+                            <span class="ct-response-badge"><span aria-hidden="true"></span> Atención personalizada por WhatsApp</span>
                         </div>
 
                         <div class="ct-list">
+                            <form class="ct-form" id="contact-whatsapp-form">
+                                <div class="ct-form-heading">
+                                    <span>ESCRÍBENOS</span>
+                                    <h3>Cuéntanos qué necesitas</h3>
+                                    <p>Déjanos tus datos y te responderemos por WhatsApp.</p>
+                                </div>
+                                <div class="ct-field">
+                                    <label for="contact-name">Nombre completo</label>
+                                    <input id="contact-name" name="nombre" type="text" autocomplete="name" maxlength="120" placeholder="Tu nombre completo" required>
+                                </div>
+                                <div class="ct-field">
+                                    <label for="contact-email">Correo electrónico</label>
+                                    <input id="contact-email" name="correo" type="email" autocomplete="email" maxlength="254" placeholder="tunombre@correo.com" required>
+                                </div>
+                                <div class="ct-field">
+                                    <label for="contact-subject">Asunto</label>
+                                    <input id="contact-subject" name="asunto" type="text" maxlength="150" placeholder="¿Sobre qué trata tu consulta?" required>
+                                </div>
+                                <div class="ct-field">
+                                    <label for="contact-message">Mensaje</label>
+                                    <textarea id="contact-message" name="mensaje" rows="5" maxlength="1500" placeholder="Cuéntanos un poco más sobre lo que necesitas..." required></textarea>
+                                </div>
+                                <div class="ct-form-actions">
+                                    <button class="ct-cancel" type="reset">Cancelar</button>
+                                    <button class="ct-cta ct-submit" type="submit">
+                                        Enviar <span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7 10 10M17 8v9H8" /></svg></span>
+                                    </button>
+                                </div>
+                            </form>
                             <a class="ct-item ct-wa" href="https://wa.me/51985925137" target="_blank" rel="noopener noreferrer">
                                 <span class="ct-icon" aria-hidden="true">
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.6-4.7A8.5 8.5 0 1 1 8 19.5L3 21z"/><path d="M9 8.5c.3 2.5 3 5.2 5.5 5.5l1.2-1.2-2-1-.8.8c-.8-.4-1.8-1.4-2.2-2.2l.8-.8-1-2L9 8.5z"/></svg>
@@ -337,49 +392,91 @@
                     <p>Diseñado con cariño en Perú · © 2026 Nat Art</p>
                 </div>
             </footer>
+            <button class="back-to-top" type="button" aria-label="Volver arriba" title="Volver arriba">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"></path><path d="m5 12 7-7 7 7"></path></svg>
+            </button>
             <dialog class="design-dialog" aria-label="Vista del diseño"><button class="dialog-close" type="button" aria-label="Cerrar">×</button><img alt=""><div class="dialog-caption"></div></dialog>
             <div class="toast" role="status" aria-live="polite"></div>`;
         document.body.classList.remove('storefront-pending');
 
-        const featuredCarousel = document.querySelector('.featured-carousel');
-        if (featuredCarousel) {
-            const viewport = featuredCarousel.querySelector('.featured-viewport');
-            const track = featuredCarousel.querySelector('.featured-grid');
-            const prevButton = featuredCarousel.querySelector('.featured-arrow-prev');
-            const nextButton = featuredCarousel.querySelector('.featured-arrow-next');
-            const cards = Array.from(track.children);
-            let currentIndex = 0;
-            const getStep = () => {
-                const firstCard = cards[0];
-                if (!firstCard) return 0;
-                const styles = window.getComputedStyle(track);
-                const gap = parseFloat(styles.columnGap || styles.gap || '0');
-                return firstCard.getBoundingClientRect().width + gap;
+        const backToTop = document.querySelector('.back-to-top');
+        if (backToTop) {
+            const updateBackToTopVisibility = () => {
+                backToTop.classList.toggle('is-visible', window.scrollY > 420);
             };
-            const updateCarousel = () => {
-                if (!cards.length) return;
-                const maxIndex = Math.max(0, cards.length - 1);
-                currentIndex = Math.min(currentIndex, maxIndex);
-                const offset = getStep() * currentIndex;
-                track.style.transform = `translateX(-${offset}px)`;
-                prevButton.disabled = currentIndex === 0;
-                nextButton.disabled = currentIndex >= maxIndex;
-                track.style.transition = 'transform .35s ease';
-            };
-            prevButton.addEventListener('click', () => {
-                if (currentIndex > 0) {
-                    currentIndex -= 1;
-                    updateCarousel();
+            window.addEventListener('scroll', updateBackToTopVisibility, { passive: true });
+            updateBackToTopVisibility();
+            backToTop.addEventListener('click', () => {
+                const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+                window.scrollTo({ top: 0, behavior });
+            });
+        }
+
+        const contactForm = document.querySelector('#contact-whatsapp-form');
+        if (contactForm) {
+            contactForm.addEventListener('submit', (event) => {
+                event.preventDefault();
+                if (!contactForm.reportValidity()) return;
+
+                const formData = new FormData(contactForm);
+                const message = [
+                    'Hola, Nat Art. ¿Cómo están? Quisiera comunicarme con ustedes.',
+                    `Mi nombre es ${String(formData.get('nombre')).trim()} y mi correo electrónico es ${String(formData.get('correo')).trim()}.`,
+                    '',
+                    `Asunto: ${String(formData.get('asunto')).trim()}`,
+                    `Mensaje: ${String(formData.get('mensaje')).trim()}`,
+                    '',
+                    '¡Muchas gracias!',
+                ].join('\n');
+                const whatsappUrl = `https://wa.me/51985925137?text=${encodeURIComponent(message)}`;
+                const whatsappWindow = window.open(whatsappUrl, '_blank');
+
+                if (whatsappWindow) {
+                    whatsappWindow.opener = null;
+                } else {
+                    window.location.assign(whatsappUrl);
                 }
             });
-            nextButton.addEventListener('click', () => {
-                if (currentIndex < cards.length - 1) {
-                    currentIndex += 1;
-                    updateCarousel();
+        }
+
+        const featuredGallery = document.querySelector('.featured-gallery');
+        if (featuredGallery) {
+            const panels = [...featuredGallery.querySelectorAll('[data-gallery-panel]')];
+            const currentIndexLabel = document.querySelector('.featured-gallery-current');
+            let currentIndex = Number(featuredGallery.dataset.galleryInitial || 0);
+
+            function selectGalleryPanel(index) {
+                currentIndex = (index + panels.length) % panels.length;
+                panels.forEach((panel, panelIndex) => {
+                    const isActive = panelIndex === currentIndex;
+                    panel.classList.toggle('is-active', isActive);
+                    panel.querySelector('.featured-panel-trigger')
+                        .setAttribute('aria-expanded', String(isActive));
+                    panel.querySelector('.featured-panel-link').tabIndex = isActive ? 0 : -1;
+                });
+                currentIndexLabel.textContent = String(currentIndex + 1).padStart(2, '0');
+            }
+
+            featuredGallery.addEventListener('pointermove', (event) => {
+                if (event.pointerType !== 'mouse' || !(event.target instanceof Element)) {
+                    return;
+                }
+                const panel = event.target.closest('[data-gallery-panel]');
+                const index = panels.indexOf(panel);
+                if (index >= 0 && index !== currentIndex) {
+                    selectGalleryPanel(index);
                 }
             });
-            window.addEventListener('resize', updateCarousel);
-            updateCarousel();
+            panels.forEach((panel, index) => {
+                panel.querySelector('.featured-panel-trigger').addEventListener('click', () => {
+                    selectGalleryPanel(index);
+                });
+            });
+            document.querySelectorAll('.featured-gallery-arrow').forEach((button) => {
+                button.addEventListener('click', () => {
+                    selectGalleryPanel(currentIndex + Number(button.dataset.galleryDirection));
+                });
+            });
         }
 
         const hero = document.querySelector('.hero');
@@ -388,11 +485,13 @@
             const heroDots = [...hero.querySelectorAll('.hero-dot')];
             const heroLabel = hero.querySelector('.hero-slide-label');
             const heroIndex = hero.querySelector('.hero-current-index');
+            const heroCopy = hero.querySelector('.hero-copy');
             const pauseButton = hero.querySelector('.hero-pause');
             let currentSlide = 0;
             let timerId;
             let manuallyPaused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             let pointerOverHero = false;
+            let touchStartX = 0;
 
             heroSlides.forEach((slide) => {
                 const preload = new Image();
@@ -414,6 +513,9 @@
                 activeImage.classList.remove('is-active');
                 heroLabel.textContent = `${slide.categoryLabel} · hecho para regalar, creado para ti`;
                 heroIndex.textContent = String(currentSlide + 1).padStart(2, '0');
+                heroCopy.classList.remove('is-changing');
+                void heroCopy.offsetWidth;
+                heroCopy.classList.add('is-changing');
 
                 heroDots.forEach((dot, dotIndex) => {
                     const isCurrent = dotIndex === currentSlide;
@@ -425,7 +527,7 @@
             function resetTimer() {
                 window.clearInterval(timerId);
                 if (!manuallyPaused && !pointerOverHero && !document.hidden) {
-                    timerId = window.setInterval(() => showSlide(currentSlide + 1), 1500);
+                    timerId = window.setInterval(() => showSlide(currentSlide + 1), 5000);
                 }
                 pauseButton.innerHTML = manuallyPaused ? `
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-player-play">
@@ -455,6 +557,15 @@
                     resetTimer();
                 });
             });
+            hero.addEventListener('touchstart', (event) => {
+                touchStartX = event.changedTouches[0].clientX;
+            }, { passive: true });
+            hero.addEventListener('touchend', (event) => {
+                const distance = event.changedTouches[0].clientX - touchStartX;
+                if (Math.abs(distance) < 45) return;
+                showSlide(currentSlide + (distance < 0 ? 1 : -1));
+                resetTimer();
+            }, { passive: true });
             pauseButton.addEventListener('click', () => {
                 manuallyPaused = !manuallyPaused;
                 resetTimer();
