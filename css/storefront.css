@@ -780,10 +780,60 @@ a {
     animation: mug-float 3.8s ease-in-out infinite;
 }
 
+.custom-product-item::after {
+    position: absolute;
+    z-index: 3;
+    top: 50%;
+    left: 50%;
+    width: 112%;
+    height: 360px;
+    background: linear-gradient(
+        105deg,
+        transparent 35%,
+        rgba(255, 255, 255, .18) 43%,
+        rgba(255, 255, 255, .82) 50%,
+        rgba(255, 255, 255, .18) 57%,
+        transparent 65%
+    );
+    background-size: 250% 100%;
+    content: '';
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    -webkit-mask-image: url("../img/taza_personalizada.png");
+    mask-image: url("../img/taza_personalizada.png");
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    mix-blend-mode: screen;
+    animation: product-shine 3.8s ease-in-out infinite;
+}
+
 .custom-polo-item img {
     width: 120%;
     max-height: 370px;
     animation-delay: .45s;
+}
+
+.custom-polo-item::after {
+    width: 120%;
+    height: 370px;
+    -webkit-mask-image: url("../img/polo_personalizado.png");
+    mask-image: url("../img/polo_personalizado.png");
+    animation-delay: .45s;
+}
+
+@keyframes product-shine {
+    0%,
+    68% {
+        background-position: 150% 0;
+    }
+
+    100% {
+        background-position: -50% 0;
+    }
 }
 
 .custom-product-label {
@@ -933,8 +983,14 @@ a {
     .custom-mug-visual::after,
     .custom-mug-orbit,
     .custom-mug-spark,
-    .custom-product-circle {
+    .custom-product-circle,
+    .custom-product-item img,
+    .custom-product-item::after {
         animation: none;
+    }
+
+    .custom-product-item::after {
+        display: none;
     }
 }
 
