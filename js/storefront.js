@@ -176,6 +176,33 @@
                 <div class="editorial-heading"><div><p class="eyebrow"><span></span> Objetos para ti</p><h2 id="format-heading">Elige tu <em>formato.</em></h2></div><p>Un detalle cotidiano puede guardar una historia muy tuya.</p></div>
                 <div class="format-grid">${formatCards}</div>
             </section>
+            <section class="custom-mug-section" aria-labelledby="custom-mug-heading">
+                <div class="custom-mug-copy">
+                    <p class="eyebrow"><span></span> Regalos totalmente tuyos</p>
+                    <h2 id="custom-mug-heading">Personaliza tu <em>detalle.</em></h2>
+                    <p>Crea una taza o un polo con nombres, frases, fotos o personajes especiales. Tú eliges la idea y nosotros la hacemos realidad.</p>
+                    <a class="custom-mug-link" href="https://wa.me/51985925137?text=${encodeURIComponent('Hola, quiero personalizar un producto. ¿Me ayudan a elegir el diseño para una taza o un polo?')}" target="_blank" rel="noopener noreferrer">
+                        Consultar personalización <span aria-hidden="true">↗</span>
+                    </a>
+                </div>
+                <div class="custom-product-grid" aria-label="Taza y polo personalizados juntos">
+                    <span class="custom-product-circle" aria-hidden="true"></span>
+                    <span class="custom-mug-spark spark-one" aria-hidden="true">✦</span>
+                    <span class="custom-mug-spark spark-two" aria-hidden="true">✦</span>
+                    <span class="custom-mug-spark spark-three" aria-hidden="true">✦</span>
+                    <span class="custom-mug-spark spark-four" aria-hidden="true">✦</span>
+                    <span class="custom-mug-spark spark-five" aria-hidden="true">✦</span>
+                    <span class="custom-mug-spark spark-six" aria-hidden="true">✦</span>
+                    <div class="custom-product-item custom-mug-item">
+                        <span class="custom-product-label">Taza personalizada</span>
+                        <img src="img/taza_personalizada.png" alt="Taza personalizada con diseño único" loading="lazy">
+                    </div>
+                    <div class="custom-product-item custom-polo-item">
+                        <span class="custom-product-label">Polo personalizado</span>
+                        <img src="img/polo_personalizado.png" alt="Polo personalizado con diseño único" loading="lazy">
+                    </div>
+                </div>
+            </section>
             <section class="featured-section" aria-labelledby="featured-heading">
                 <div class="editorial-heading"><div><p class="eyebrow"><span></span> Encuentra inspiración</p><h2 id="featured-heading">Una idea para <em>cada momento.</em></h2></div><a class="section-text-link" href="index.html?vista=catalogo">Ver todo el catálogo <span>↘</span></a></div>
                 <div class="featured-gallery-shell">
